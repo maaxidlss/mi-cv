@@ -1,45 +1,320 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Mi CV</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV - Maximo de los Santos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F7F4;
+    --ink:#12213D;
+    --ink-soft:#4A5568;
+    --teal:#1FB6A6;
+    --amber:#E8A33D;
+    --sidebar:#12213D;
+    --sidebar-text:#E7ECF3;
+    --sidebar-muted:#93A3BF;
+    --line:#DDD9CF;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+  }
+
+  .cv{
+    max-width:1000px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:280px 1fr;
+    background:#fff;
+    box-shadow:0 1px 3px rgba(18,33,61,0.08), 0 20px 40px -20px rgba(18,33,61,0.15);
+    border-radius:4px;
+    overflow:hidden;
+  }
+
+  /* ===== HERO / HEADER ===== */
+  .hero{
+    grid-column:1 / -1;
+    background:var(--sidebar);
+    color:var(--sidebar-text);
+    padding:44px 48px 36px;
+  }
+
+  .hero .prompt{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--teal);
+    letter-spacing:0.02em;
+    margin:0 0 14px;
+  }
+
+  .hero .prompt::before{ content:"> "; color:var(--sidebar-muted); }
+  .hero .prompt .cursor{
+    display:inline-block;
+    width:8px; height:14px;
+    background:var(--teal);
+    margin-left:4px;
+    animation:blink 1.1s steps(1) infinite;
+    vertical-align:-2px;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero h1{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:700;
+    font-size:clamp(28px, 4vw, 40px);
+    letter-spacing:-0.01em;
+    margin:0 0 8px;
+    text-transform:uppercase;
+  }
+
+  .hero p.role{
+    margin:0;
+    color:var(--sidebar-muted);
+    font-size:15px;
+    font-weight:500;
+  }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar{
+    background:var(--sidebar);
+    color:var(--sidebar-text);
+    padding:36px 32px 48px;
+  }
+
+  .sidebar h2, .main h2{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin:0 0 16px;
+  }
+
+  .sidebar h2::before{ content:"// "; color:var(--teal); }
+  .main h2::before{ content:"// "; color:var(--teal); }
+  .main h2{ color:var(--ink); }
+  .sidebar h2{ color:var(--sidebar-text); }
+
+  .sidebar section{ margin-bottom:34px; }
+  .sidebar section:last-child{ margin-bottom:0; }
+
+  .contact-list, .lang-list{
+    list-style:none;
+    padding:0;
+    margin:0;
+    font-size:14px;
+  }
+  .contact-list li, .lang-list li{
+    padding:6px 0;
+    color:var(--sidebar-text);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .contact-list li:last-child, .lang-list li:last-child{ border-bottom:none; }
+  .lang-list li span{
+    display:block;
+    font-size:12px;
+    color:var(--sidebar-muted);
+    margin-top:2px;
+  }
+
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    background:rgba(31,182,166,0.12);
+    color:var(--teal);
+    border:1px solid rgba(31,182,166,0.35);
+    padding:4px 10px;
+    border-radius:3px;
+    white-space:nowrap;
+  }
+  .tag::before{ content:"<"; opacity:0.6; }
+  .tag::after{ content:"/>"; opacity:0.6; }
+
+  /* ===== MAIN CONTENT ===== */
+  .main{
+    padding:36px 48px 48px;
+  }
+
+  .main section{ margin-bottom:34px; }
+  .main section:last-child{ margin-bottom:0; }
+
+  .main p{
+    margin:0;
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+
+  .entry{ margin-bottom:22px; }
+  .entry:last-child{ margin-bottom:0; }
+
+  .entry-title{
+    font-weight:700;
+    font-size:15px;
+    color:var(--ink);
+    margin:0 0 2px;
+  }
+
+  .entry-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--amber);
+    margin:0 0 10px;
+  }
+
+  .entry ul{
+    margin:0;
+    padding-left:18px;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .entry ul li{ margin-bottom:5px; }
+  .entry ul li::marker{ color:var(--teal); }
+
+  .divider{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:0 0 34px;
+  }
+
+  footer{
+    grid-column:1 / -1;
+    background:var(--sidebar);
+    color:var(--sidebar-muted);
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    padding:16px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:720px){
+    .cv{ grid-template-columns:1fr; margin:0; border-radius:0; }
+    .hero{ padding:32px 24px 28px; }
+    .sidebar{ padding:28px 24px; }
+    .main{ padding:28px 24px 36px; }
+  }
+</style>
 </head>
 <body>
 
-    <header>
-        <h1>Maximo de los santos</h1>
-        <p>Estudiante de programacion full stack</p>
-    </header>
+<div class="cv">
+
+  <div class="hero">
+    <p class="prompt">maximo@cv:~$ whoami<span class="cursor"></span></p>
+    <h1>Maximo de los Santos</h1>
+    <p class="role">Estudiante &mdash; Bachillerato Tecnológico (IT)</p>
+  </div>
+
+  <aside class="sidebar">
 
     <section>
-        <h2>Contacto</h2>
+      <h2>Contacto</h2>
+      <ul class="contact-list">
+        <li>maximodlss20@gmail.com</li>
+        <li>+598 94 900 062</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Habilidades</h2>
+      <div class="tags">
+        <span class="tag">Atención al cliente</span>
+        <span class="tag">Liderazgo</span>
+        <span class="tag">Empatía</span>
+        <span class="tag">Base de datos</span>
+        <span class="tag">Análisis de datos</span>
+        <span class="tag">Comunicación</span>
+        <span class="tag">Resolución de problemas</span>
+        <span class="tag">Flexibilidad</span>
+        <span class="tag">Adaptación al cambio</span>
+        <span class="tag">Definición de objetivos</span>
+        <span class="tag">Organización del tiempo</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Idiomas</h2>
+      <ul class="lang-list">
+        <li>Portugués <span>Nivel avanzado</span></li>
+        <li>Inglés <span>Nivel intermedio</span></li>
+      </ul>
+    </section>
+
+  </aside>
+
+  <main class="main">
+
+    <section>
+      <h2>Objetivo Profesional</h2>
+      <p>Estudiante con sólidos conocimientos tecnológicos y marcado interés en computación en la nube y análisis de datos. Busco oportunidades para adquirir experiencia práctica, aplicando habilidades de resolución de problemas y trabajo colaborativo para apoyar proyectos innovadores de TI y contribuir al desarrollo de soluciones tecnológicas.</p>
+    </section>
+
+    <hr class="divider">
+
+    <section>
+      <h2>Experiencia</h2>
+
+      <div class="entry">
+        <p class="entry-title">Ejecutivo Comercial</p>
+        <p class="entry-meta">MSI Seguros &nbsp;|&nbsp; Mayo 2026 &ndash; Jun 2026</p>
         <ul>
-            <li>Gmail: maximodlss20@gmail.com</li>
-            <li>Ciudad: Montevideo</li>
-            <li>Telefono: 094900062</li>
+          <li>Atención al cliente</li>
+          <li>Manejo de base de datos</li>
+          <li>Venta de seguros</li>
         </ul>
-    </section>
+      </div>
 
-    <section>
-        <h2>Habilidades</h2>
+      <div class="entry">
+        <p class="entry-title">Voluntario Internacional &mdash; Líder de Área</p>
+        <p class="entry-meta">Organización sin fines de lucro, Florianópolis, Brasil &nbsp;|&nbsp; Mar 2023 &ndash; Oct 2025</p>
         <ul>
-            <li>HTML basico</li>
-            <li>Git y GitHub</li>
-            <li>Trabajo en equipo</li>
-            <li>Resolucion de problemas</li>
+          <li>Participación en programa internacional de voluntariado a tiempo completo.</li>
+          <li>Liderazgo y acompañamiento de equipos de 15 a 20 voluntarios en región asignada.</li>
+          <li>Coordinación de definición de objetivos, planificación y seguimiento de desempeño.</li>
+          <li>Desarrollo de habilidades de comunicación, liderazgo y trabajo en equipo.</li>
+          <li>Enseñanza, mentoría y apoyo comunitario.</li>
+          <li>Definición, seguimiento y reporte de indicadores de avance.</li>
+          <li>Trabajo con alto nivel de autonomía y responsabilidad.</li>
         </ul>
+      </div>
     </section>
 
+    <hr class="divider">
+
     <section>
-        <h2>Formacion</h2>
-        <p>Estudiante de Programacion Full Stack</p>
-        <p>Educacion secundaria completa</p>
+      <h2>Educación</h2>
+      <div class="entry">
+        <p class="entry-title">Bachillerato en Tecnologías de la Información</p>
+        <p class="entry-meta">Instituto Tecnológico de Informática (UTU) &nbsp;|&nbsp; Mar 2021 &ndash; Actualmente</p>
+      </div>
     </section>
-   
+
+    <hr class="divider">
+
+    <section>
+      <h2>Referencias</h2>
+      <p>Alejandro Izaguirre &mdash; Director MSI Seguros<br>Cel: 096-437-228</p>
+    </section>
+
+  </main>
+
+  <footer>© 2026 Maximo de los Santos</footer>
+
+</div>
 
 </body>
-
-<footer>
-    <p>© 2026 Maximo de los santos</p>
-</footer>
-</html> 
+</html>
